@@ -12,7 +12,7 @@ Zero config, **zero runtime dependencies**, Node 18+.
 [![node](https://img.shields.io/node/v/changelog-from-commits.svg)](https://www.npmjs.com/package/changelog-from-commits)
 [![license](https://img.shields.io/npm/l/changelog-from-commits.svg)](./LICENSE)
 
-**[Docs and interactive playground →](https://littleboy9.github.io/changelog-from-commits/)** · [npm](https://www.npmjs.com/package/changelog-from-commits)
+**[Docs and interactive playground →](https://littleboy9.github.io/changelog-from-commits/)** · [npm](https://www.npmjs.com/package/changelog-from-commits) · [Guide: generate a CHANGELOG.md from git commits](https://npm.sounakdas.in/blog/generate-changelog-from-git-commits)
 
 ```bash
 npx changelog-from-commits
@@ -42,7 +42,7 @@ entry to its PR or commit, and prepends a new release section to `CHANGELOG.md`.
 
 ## Install
 
-Use it ad hoc with `npx`, or add it to your release script:
+Use it ad hoc with `npx`, or add it to your release flow:
 
 ```bash
 npm install --save-dev changelog-from-commits
@@ -51,10 +51,18 @@ npm install --save-dev changelog-from-commits
 ```json
 {
   "scripts": {
-    "release": "npm version minor && changelog-from-commits --tag-prefix v"
+    "version": "changelog-from-commits --tag-prefix v && git add CHANGELOG.md"
   }
 }
 ```
+
+npm runs the `version` script after bumping `package.json` but before it creates
+the version commit and tag, so `npm version minor` now writes the new release
+section and commits it together with the bump.
+
+> Don't chain it *after* `npm version` (`npm version minor && changelog-from-commits`).
+> By then the new tag already points at `HEAD`, the range since the last tag is
+> empty, and the section comes out as "No notable changes."
 
 Requires Node 18 or newer, and `git` on your `PATH`.
 
